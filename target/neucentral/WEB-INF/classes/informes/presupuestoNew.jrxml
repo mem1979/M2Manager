@@ -1,0 +1,395 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 6.0.0  -->
+<!-- 2025-10-14T19:15:52 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Invoice" pageWidth="595" pageHeight="842" whenNoDataType="NoPages" columnWidth="535" leftMargin="30" rightMargin="30" topMargin="20" bottomMargin="20" uuid="b2944c64-e3f8-4a86-a696-ed234595e160">
+	<property name="ireport.scriptlethandling" value="0"/>
+	<property name="ireport.encoding" value="UTF-8"/>
+	<import value="net.sf.jasperreports.engine.*"/>
+	<import value="java.util.*"/>
+	<import value="net.sf.jasperreports.engine.data.*"/>
+	<parameter name="logo" class="java.io.InputStream" isForPrompting="false"/>
+	<parameter name="numero" class="java.lang.String"/>
+	<parameter name="direccion" class="java.lang.String"/>
+	<parameter name="cliente" class="java.lang.String"/>
+	<parameter name="iva" class="java.lang.Object"/>
+	<parameter name="cp" class="java.lang.Integer"/>
+	<parameter name="cuit" class="java.lang.String"/>
+	<parameter name="razonsocial" class="java.lang.String"/>
+	<parameter name="date" class="java.lang.String" isForPrompting="false"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="articulos.descripcion" class="java.lang.String"/>
+	<field name="cantidad" class="java.math.BigDecimal"/>
+	<field name="ancho" class="java.math.BigDecimal"/>
+	<field name="precioPorUnidad" class="java.math.BigDecimal"/>
+	<field name="importeVenta" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="107" splitType="Stretch">
+			<staticText>
+				<reportElement key="staticText-1" x="369" y="6" width="62" height="17" uuid="c7c18a33-c40f-42a0-b443-976c5055f432"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="13" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nº 0001 -]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="40" width="179" height="15" forecolor="#EB0510" uuid="ef23abad-c119-4541-9514-eead74220083"/>
+				<textElement textAlignment="Left">
+					<font fontName="SansSerif" size="10" isBold="true" isItalic="true"/>
+				</textElement>
+				<text><![CDATA[MARMOLERIA - PIEDRAS Y LAJAS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="58" width="148" height="12" uuid="26569d05-cb57-4f91-892e-7f0828552fc2"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[LA PIRCA S.A.
+]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="69" width="158" height="34" uuid="74ccdf5e-86f3-4ef3-a9ed-dc3898267e7c"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="9"/>
+				</textElement>
+				<text><![CDATA[Juan Manuel de Rosas 2424 - Chascomus
+Cel.:2241-497966 / Cel.:11.3846-9730
+Mail: admneuchascomus@gmail.com
+]]></text>
+			</staticText>
+			<line>
+				<reportElement x="264" y="30" width="1" height="18" forecolor="#4F3803" uuid="7050166d-93b1-4ee4-9549-fb4b66f624cc"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="169" y="18" width="200" height="20" uuid="c0d1f5eb-4775-40ec-87d1-c93825f993e6"/>
+				<textElement textAlignment="Center">
+					<font fontName="Serif" size="8"/>
+				</textElement>
+				<text><![CDATA[DOCUMENTO NO VALIDO COMO FACTURA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="64" width="158" height="38" uuid="f9eca967-41d7-40e7-a492-fa556477fa9b"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="10"/>
+				</textElement>
+				<text><![CDATA[Inicio de Actividades: 07/05/2022
+C.U.I.T N°: 33-71766662-9
+Ing. Brutos N°: 33-71766662-9]]></text>
+			</staticText>
+			<line>
+				<reportElement x="264" y="86" width="1" height="17" forecolor="#4F3803" uuid="71531b2d-15b0-462b-9fda-a4335754daf3"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement key="staticText-1" x="208" y="-1" width="122" height="21" uuid="040dd319-d8b4-476d-bd62-e2a3bab7973e"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="16" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PRESUPUESTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="248" y="50" width="32" height="33" uuid="8eb7447f-d1c7-46f9-a242-f196e189ceda"/>
+				<textElement textAlignment="Center">
+					<font size="24" isBold="true"/>
+				</textElement>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="staticText-1" x="369" y="29" width="62" height="17" uuid="58360e34-d3b2-4932-a224-a9036a172bab"/>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="54" width="158" height="12" uuid="c8761fa6-0b12-4776-99f7-36b44e6009ef"/>
+				<textElement textAlignment="Left">
+					<font fontName="Times New Roman" size="9" isBold="true"/>
+				</textElement>
+				<text><![CDATA[IVA RESPONSABLE INSCRIPTO
+
+]]></text>
+			</staticText>
+			<image isUsingCache="true" isLazy="true">
+				<reportElement x="-2" y="-1" width="171" height="39" uuid="3f6853fd-54d5-4e93-abf6-d30aa3b76d43"/>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField evaluationTime="Column">
+				<reportElement key="" x="417" y="29" width="100" height="16" uuid="83ecada2-5a20-4e5b-84ff-f4002bea7880"/>
+				<textFieldExpression><![CDATA[$P{date}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="430" y="7" width="100" height="16" uuid="81533a9c-5964-4d0b-9331-671c771b5d00"/>
+				<textElement verticalAlignment="Top">
+					<font size="12"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{numero}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement key="line-1" x="0" y="104" width="533" height="1" forecolor="#4F3803" uuid="32c97aac-7773-4016-a63f-8c921ce071a8"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="67">
+			<staticText>
+				<reportElement x="2" y="10" width="98" height="14" uuid="12abb3e3-6ddd-4077-8674-932f0dbb56fa"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Nombre y Apellido:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="52" y="28" width="256" height="14" uuid="463a00de-0abb-4ea0-8769-305692ae9cc8"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{direccion}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="100" y="10" width="208" height="14" uuid="8c7e2bdc-86b5-4c39-b870-603880f51b10"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cliente}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="2" y="28" width="90" height="14" uuid="ef160c9b-5bbf-4ed0-8aa9-b1f92266de32"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Direccion:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="312" y="28" width="24" height="14" uuid="5a254aab-b2e0-48f1-8edc-12193bfa3336"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[C.P.:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="312" y="10" width="68" height="14" uuid="4ba48acd-c120-4170-af3e-8e5ec0b46037"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Razon Social:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="2" y="47" width="68" height="14" uuid="796ecbe7-faaa-418b-a635-60688031c858"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[Condicion IVA:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="312" y="46" width="56" height="14" uuid="39c23d9e-6202-48bc-8ca6-6b7903924301"/>
+				<textElement>
+					<font size="9" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[C.U.I.T. Nº:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="70" y="47" width="158" height="14" uuid="423a3f23-d659-4cca-a1c6-d58b8e78023f"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{iva}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="339" y="28" width="100" height="14" uuid="0e30b7f9-be7c-473d-86a7-90255a927e69"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cp}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="367" y="46" width="100" height="14" uuid="5679a4a8-7019-4732-8683-3e7c4c7b7d1a"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{cuit}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="379" y="11" width="150" height="14" uuid="914b3612-880c-4b5d-8cc9-4601da90cf90"/>
+				<textElement>
+					<font isItalic="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{razonsocial}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="33" splitType="Stretch">
+			<rectangle radius="7">
+				<reportElement key="rectangle-2" x="0" y="4" width="533" height="21" backcolor="#C9B48D" uuid="1d3e3f71-86ee-4160-9b69-06f15a5d767a"/>
+				<graphicElement>
+					<pen lineColor="#FFFFFF"/>
+				</graphicElement>
+			</rectangle>
+			<staticText>
+				<reportElement x="7" y="7" width="58" height="16" uuid="b425c3b2-eae3-4d7b-ab25-c3e8c0a5d4b7"/>
+				<textElement>
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[DETALLE]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="302" y="8" width="103" height="16" uuid="4aba192c-83a4-4e2c-9918-b614bb241fc1"/>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[CANT. / MEDIDA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="414" y="9" width="53" height="16" uuid="d2a7e621-4031-47b2-9590-348db844a4ad"/>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[IMPORTE
+]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-1" x="0" y="28" width="533" height="1" forecolor="#4F3803" uuid="f44dee7b-4eea-4be1-a70c-37c27fadf9be"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement key="line-1" x="1" y="1" width="533" height="1" forecolor="#4F3803" uuid="e4e0fd29-01e6-441c-8f1b-d4474af46c34"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="470" y="8" width="60" height="16" uuid="d6f4eb4f-5f82-423f-897f-f70f177a0684"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="27" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="0" width="298" height="14" uuid="c8ef5745-4a71-4d5e-9fa8-779d32a506bd"/>
+				<textFieldExpression><![CDATA[$F{articulos.descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="310" y="0" width="30" height="14" uuid="8eb3bb52-a2ef-4f3f-98f4-074aacba099a"/>
+				<textFieldExpression><![CDATA[$F{cantidad}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="360" y="0" width="30" height="14" uuid="8aaa2661-1ab7-4c6b-8773-0a1adaf33fa0"/>
+				<textFieldExpression><![CDATA[$F{ancho}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="339" y="1" width="14" height="14" uuid="cf419b89-f67d-4694-8ef7-59a57f35c9c1"/>
+				<text><![CDATA[X]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="414" y="0" width="52" height="14" uuid="4f15f048-3232-4000-94fc-9f593804fcf9"/>
+				<textFieldExpression><![CDATA[$F{precioPorUnidad}]]></textFieldExpression>
+			</textField>
+			<textField pattern="¤#,##0.##;¤-#,##0.##">
+				<reportElement x="469" y="0" width="65" height="14" uuid="425cc102-099c-4535-8075-906bdef22767"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{importeVenta}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="91" splitType="Stretch">
+			<line>
+				<reportElement key="line-1" x="1" y="55" width="533" height="1" uuid="3f2552df-9d47-40d5-8047-5ac07e990114"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement key="line-1" x="1" y="72" width="533" height="1" uuid="006a0e3c-7d9e-4eb8-b1e5-1ebde396334b"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="131" y="58" width="1" height="30" uuid="32151f29-9204-40be-996b-792a91c69a17"/>
+				<graphicElement>
+					<pen lineColor="#8A690E"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="264" y="59" width="1" height="30" uuid="94ca664b-412c-4d45-83d0-493655c5f208"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="399" y="58" width="1" height="30" uuid="088ebacf-fb4b-4484-949d-9284f3306dba"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement key="line-1" x="1" y="90" width="533" height="1" uuid="d596d0d4-709f-475a-aa8d-d2fcf46bdd71"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="2" y="4" width="369" height="52" uuid="c1ed6088-2aab-44fb-8dee-d914298d589e"/>
+				<textElement verticalAlignment="Bottom">
+					<font size="8"/>
+				</textElement>
+				<text><![CDATA[Este es un presupuesto sobre los bienes nombrados, sujeto a las condiciones indicadas a continuación: (Describa las condiciones relacionadas con estos precios y los términos adicionales del acuerdo.
+Puede que quieran incluir las contingencias que afectarán al presupuesto.)
+Para aceptar este presupuesto, firme aquí : 	
+]]></text>
+			</staticText>
+			<line>
+				<reportElement key="line-1" x="0" y="2" width="533" height="1" forecolor="#4F3803" uuid="2953f46d-33b2-430c-8405-5ff72bf85f95"/>
+				<graphicElement>
+					<pen lineColor="#6B4E0A"/>
+				</graphicElement>
+			</line>
+		</band>
+	</pageFooter>
+	<summary>
+		<band splitType="Stretch"/>
+	</summary>
+</jasperReport>

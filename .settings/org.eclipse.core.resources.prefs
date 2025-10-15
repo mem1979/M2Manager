@@ -1,0 +1,11 @@
+eclipse.preferences.version=1
+encoding//src/main/java=ISO-8859-1
+encoding//src/main/java/sta/gestion/neucentral/acciones/OnChangeEnGastosCategoriaAction.java=UTF-8
+encoding//src/main/java/sta/gestion/neucentral/auxiliares/Categorias.java=UTF-8
+encoding//src/main/java/sta/gestion/neucentral/modelo/Articulos.java=UTF-8
+encoding//src/main/java/sta/gestion/neucentral/modelo/Gastos.java=UTF-8
+encoding//src/main/java/sta/gestion/neucentral/modelo/Ventas.java=UTF-8
+encoding//src/main/resources=ISO-8859-1
+encoding//src/main/webapp/xava/style/custom.css=UTF-8
+encoding//src/test/resources=ISO-8859-1
+encoding/<project>=ISO-8859-1

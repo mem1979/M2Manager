@@ -1,0 +1,27 @@
+/*C4*/SET SCHEMA PUBLIC
+DISCONNECT
+/*C5*/SET SCHEMA PUBLIC
+create table Articulos (numero integer not null, actualizaCosto BOOLEAN DEFAULT FALSE, codprod varchar(20), costo numeric(19,2), descripcion varchar(70), dolar BOOLEAN DEFAULT FALSE, fecha date, foto varchar(32), lista1 numeric(19,2), lista2 numeric(19,2), pase numeric(4,2), plista2 numeric(4,2), stk numeric(19,2), stockReserv numeric(19,2), stockmin numeric(19,2), und varchar(5), categoria_id varchar(32) not null, proveedores_numero integer, rubro_id varchar(32) not null, primary key (numero))
+create table Compras (id varchar(32) not null, ajuste numeric(19,2), aprobado BOOLEAN DEFAULT FALSE, categoriaCompra varchar(16), cdto numeric(19,2), fecha date, importeTotal numeric(19,2), iva numeric(19,2), notas varchar(255), numero integer, porcentajeDTO numeric(4,2), porcentajeIVA numeric(6,2), subtotalDto numeric(19,2), subtotalIva numeric(19,2), tipoDoc varchar(20), movimientoCaja_id varchar(255), proveedores_numero integer not null, primary key (id))
+create table Compras_detalle (Compras_id varchar(32) not null, ancho numeric(19,2), articulos_numero integer, cantidad numeric(19,2), cantidadStock numeric(19,2), compraRecibida boolean, costoPorUnidad numeric(19,2), detalle varchar(100), ingresado BOOLEAN DEFAULT FALSE, lista integer not null, odtCheck BOOLEAN DEFAULT FALSE, precioPorUnidad numeric(19,2), usos_id varchar(32))
+create table Ventas (id varchar(32) not null, ajuste numeric(19,2), aprobado BOOLEAN DEFAULT FALSE, cdto numeric(19,2), fecha date, importeTotal numeric(19,2), iva numeric(19,2), notas varchar(255), numero integer, porcentajeDTO numeric(4,2), porcentajeIVA numeric(4,2), subtotalDto numeric(19,2), subtotalIva numeric(19,2), tipoDoc varchar(20), clientes_id varchar(32) not null, movimientoCaja_id varchar(255), primary key (id))
+create table Ventas_detalle (Ventas_id varchar(32) not null, ancho numeric(19,2), articulos_numero integer, cantidad numeric(19,2), cantidadStock numeric(19,2), compraRecibida boolean, costoPorUnidad numeric(19,2), detalle varchar(100), ingresado BOOLEAN DEFAULT FALSE, lista integer not null, odtCheck BOOLEAN DEFAULT FALSE, precioPorUnidad numeric(19,2), usos_id varchar(32))
+alter table Articulos add constraint FKi9xuj2v3bnbh7w28ntqvppswj foreign key (categoria_id) references Categorias
+alter table Articulos add constraint FKak72oy13flaglk8oc4464k0xn foreign key (proveedores_numero) references Proveedores
+alter table Articulos add constraint FK9g3af539074nfggdynxb90g33 foreign key (rubro_id) references Rubros
+alter table Compras add constraint FKt2gych0mv68ltr8is8niu4ln1 foreign key (movimientoCaja_id) references MovimientoCaja
+alter table Compras add constraint FKl91onwa11bykb355k0nq8webv foreign key (proveedores_numero) references Proveedores
+alter table Compras_detalle add constraint FK487xk63cs3c2gsejj014isu3j foreign key (articulos_numero) references Articulos
+alter table Compras_detalle add constraint FK1883cap11smhn4e5yx8b2o7qe foreign key (usos_id) references Usos
+alter table Compras_detalle add constraint FK4i20888kt99mfcff6gg824ugw foreign key (Compras_id) references Compras
+alter table Ventas add constraint FKej9x9x7yu3glfa9vk1m4e69sm foreign key (clientes_id) references Clientes
+alter table Ventas add constraint FKmm0bokfkbotj2d03t5ii7sx4j foreign key (movimientoCaja_id) references MovimientoCaja
+alter table Ventas_detalle add constraint FK8movdp5i1faxpymnygdyuiolc foreign key (articulos_numero) references Articulos
+alter table Ventas_detalle add constraint FKnci3v2elts9u0x9k5e3xa1pfg foreign key (usos_id) references Usos
+alter table Ventas_detalle add constraint FKadjtkth2km3pvx433usw86frs foreign key (Ventas_id) references Ventas
+INSERT INTO RUBROS VALUES('402881a499e62a8e0199e62b8c490000','R01',FALSE,'ARTICULOS')
+COMMIT
+INSERT INTO CATEGORIAS VALUES('402881a499e62a8e0199e62bdaa80001','C01',FALSE,'ACCESORIOS','402881a499e62a8e0199e62b8c490000')
+COMMIT
+INSERT INTO CATEGORIAS VALUES('402881a499e62a8e0199e62c81210002','C02',FALSE,'MARMOL NACIONAL','402881a499e62a8e0199e62b8c490000')
+COMMIT

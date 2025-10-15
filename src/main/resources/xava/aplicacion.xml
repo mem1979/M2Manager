@@ -1,0 +1,68 @@
+<?xml version = "1.0" encoding = "ISO-8859-1"?>
+
+<!DOCTYPE aplicacion SYSTEM "dtds/aplicacion.dtd">
+
+<aplicacion nombre="neucentral"> 
+	
+	<!--
+	Un módulo por defecto se asume para cada
+	controlador en <modulo-defecto/> 
+	-->
+	<modulo-defecto>		  
+		<controlador nombre="TypicalNotResetOnSave"/>		
+	</modulo-defecto>
+	
+	<!--modulo MovimientoCaja solo Detalle ReadOnly-->
+	<modulo nombre="MovimientoCaja">
+	    <var-entorno nombre="XAVA_SEARCH_ACTION" valor="CRUD.searchReadOnly"/>  
+	    <modelo nombre="MovimientoCaja"/>
+	    <vista nombre="soloLectura"/>
+	    <controlador nombre="Print"/>                                           
+	</modulo>
+	
+
+<!--modulo Ventas Buscar Detalle segun Condicion-->	
+	<modulo nombre="Ventas">
+	    <var-entorno nombre="XAVA_SEARCH_ACTION" valor="Ventas.search" />
+	    <modelo nombre="Ventas" />
+	    <controlador nombre="Ventas" />
+	</modulo>
+	
+	<!--modulo Ventas Buscar Detalle segun Condicion-->	
+	<modulo nombre="Compras">
+	    <var-entorno nombre="XAVA_SEARCH_ACTION" valor="Compras.search" />
+	    <modelo nombre="Compras" />
+	    <controlador nombre="Compras" />
+	</modulo>
+	
+<!--modulo Clientes Buscar Detalle segun Condicion-->	
+	<modulo nombre="Clientes">
+	    <var-entorno nombre="XAVA_SEARCH_ACTION" valor="Clientes.search" />
+	    <modelo nombre="Clientes" />
+	    <controlador nombre="Clientes" />
+	</modulo>
+
+<!--modulo Proveedores Buscar Detalle segun Condicion-->		
+	<modulo nombre="Proveedores">
+	    <var-entorno nombre="XAVA_SEARCH_ACTION" valor="Proveedores.search" />
+	    <modelo nombre="Proveedores" />
+	    <controlador nombre="Proveedores" />
+	</modulo>
+	
+	<!--modulo Cheques Buscar Detalle segun Condicion-->
+	<modulo nombre="McajaCheques">
+		<var-entorno nombre="XAVA_SEARCH_ACTION"  valor="McajaCheques.search"/> 
+	    <modelo nombre="McajaCheques"/>
+	    <controlador nombre="McajaCheques"/>
+	</modulo>
+	
+<!-- crea el modulo transitorio CotizacionDolar solo modo Detalle -->	
+	<modulo nombre="DolarCotizacion">
+	    <modelo nombre="DolarCotizacion"/>
+	    <controlador nombre="DolarCotizacion"/>
+	    <controlador-modo nombre="DetailOnly"/>    
+    </modulo>
+ 		
+	
+</aplicacion>
+

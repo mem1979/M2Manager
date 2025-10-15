@@ -1,0 +1,53 @@
+@PreUpdate
+				public void ingresaArticulos() throws Exception { 
+				    Messages messages = new Messages(); // Crear instancia de Messages
+
+				    // Si no hay detalles y la Compra no tiene numero, no se ejecuta
+				    if (detalle == null || this.numero == null) {
+				        messages.add("No hay detalles o la Compra no tiene número");
+				        
+				        return;
+				    }
+
+				    for (Detalle unArticulo : detalle) {
+				        // Si el artículo en el detalle es null, se sale del bucle
+				        if (unArticulo.getArticulos() == null) {
+				            messages.add("El artículo en el detalle es null");
+				           
+				            return;
+				        }
+				        
+				        // Buscar el artículo en la base de datos
+				        Articulos articulo = XPersistence.getManager().find(Articulos.class, unArticulo.getArticulos().getNumero());
+				        if (articulo == null) {
+				            messages.add("Artículo no encontrado: " + unArticulo.getArticulos().getNumero());
+				          
+				            return;
+				        }
+				        
+				        // Calcular la cantidad de stock
+				        unArticulo.setCantidadStock(unArticulo.getCantidad().multiply(unArticulo.getAncho()));
+				        
+				        if (unArticulo.isIngresado()) {
+				            // Si el artículo ya está ingresado, se agrega al stock
+				            articulo.setStk(articulo.getStk().add(unArticulo.getCantidadStock()));
+				            messages.add("Stock actualizado (ingresado) para el artículo: " + articulo.getNumero());
+				        } else {
+				            // Si el artículo no está ingresado y el stock es mayor que cero, se resta del stock
+				            if (articulo.getStk().compareTo(BigDecimal.ZERO) > 0) {
+				                articulo.setStk(articulo.getStk().subtract(unArticulo.getCantidadStock()));
+				                messages.add("Stock actualizado (no ingresado) para el artículo: " + articulo.getNumero());
+				            } else {
+				                messages.add("Stock insuficiente para restar en el artículo: " + articulo.getNumero());
+				            }
+				        }
+				        
+				        // Si el artículo permite actualizar el costo, se actualiza
+				        if (articulo.getActualizaCosto()) {
+				            articulo.setCosto(unArticulo.getCostoPorUnidad());
+				            messages.add("Costo actualizado para el artículo: " + articulo.getNumero());
+				        }
+				    }
+				    
+				   
+				}

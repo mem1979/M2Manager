@@ -1,0 +1,168 @@
+/*
+Pon aquí tu propio estilo
+*/
+	 .depositado  td:nth-of-type(3) {
+	 background: #c5f3c5 !important;
+	 }
+	 .entregado td:nth-of-type(3) {
+	 font-weight: bold;
+	 background:  #e5e5e5 !important; 
+	 }
+	 .anulado  td:nth-of-type(3) {
+	  font-weight: bold;
+	 background: #ffd7d7 !important; 
+	 }	
+	 
+	  .deudor  td:nth-of-type(9) {
+	  font-weight: bold;
+	 background: #ffd7d7 !important; 
+	 }
+	  .cartera  td:nth-of-type(3) {
+	  font-weight: bold;
+	  background: #fbefd3 !important;
+	 }
+	  .propio  td:nth-of-type(3) {
+	  font-weight: bold;
+	  background:  #bad3dd !important;
+	 }
+	 
+.fondoapagado{
+  color: #bfbbbb !important;
+  background: #e7e6e6 !important;
+}
+
+.apagado{
+  color: #bfbbbb !important;
+  }
+
+.fondorojo{
+  font-weight:bold;
+  color: #d90000 !important;
+  background: #ffd3d39e !important;
+}
+
+
+
+.negritarojo{
+  font-weight:bold;
+  color: #d90000 !important;
+}
+
+.verde{
+	 font-weight:normal;
+     color: green !important;
+}
+
+.verdeNegrita{
+	 font-weight:Bold;
+     color: green !important;
+}
+
+.azul{
+	 font-weight:normal;
+     color: #05057f !important;
+}
+
+#ox_neucentral_McajaCheques__editor_condicion {
+		text-align: left; 
+		font-family: Arial Black; 
+		font-weight: bold; font-size: 23px; 
+		background: #876a4f; 
+		background-clip: text; 
+		color: transparent; 
+		text-shadow: 0px 3px 3px rgba(255,255,255,0.4),0px -1px 1px rgba(0,0,0,0.3);
+	}
+
+
+	#ox_neucentral_Ventas__label_importeTotal {
+		text-align: left; 
+		font-family: Arial Black; 
+		font-weight: bold; font-size: 23px; 
+		background: #876a4f; 
+		background-clip: text; 
+		color: transparent; 
+		text-shadow: 0px 3px 3px rgba(255,255,255,0.4),0px -1px 1px rgba(0,0,0,0.3);
+	}
+	#ox_neucentral_Ventas__editor_importeTotal input[type="text"]{
+		font-weight: bold;
+	    color: #004c69;
+	    font-size: large;
+	    border-style: inset;
+    }
+    
+      
+    input[name="ox_neucentral_Ventas__xava_selected"]{
+		display:none;
+	}
+    input[name="ox_neucentral_Ventas__xava_selected_all"] {
+   		 display:none;
+	}
+	
+
+	
+	#ox_neucentral_Compras__label_importeTotal {
+		text-align: left; 
+		font-family: Arial Black; 
+		font-weight: bold; font-size: 23px; 
+		background: #876a4f; 
+		background-clip: text; 
+		color: transparent; 
+		text-shadow: 0px 3px 3px rgba(255,255,255,0.4),0px -1px 1px rgba(0,0,0,0.3);
+	}
+	
+	#ox_neucentral_Compras__editor_importeTotal input[type="text"]{
+		font-weight: bold;
+	    color: #004c69;
+	    font-size: large;
+	    border-style: inset;
+    }
+    input[name="ox_neucentral_Compras__xava_selected"]{
+		display:none;
+	}
+	
+    input[name="ox_neucentral_Compras__xava_selected_all"] {
+    	display:none;
+    	
+	}
+	div.ox-layout-detail {
+	background: #e3d6be75; 
+	}
+	
+	
+/* Logo arriba a la izquierda (fuera del flujo) */
+#brand_logo {
+  position: absolute;
+  top: 0;
+  left: 5px;        /* <- clave */
+  right: auto;      /* anula cualquier right previo */
+  height: 35px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+}
+
+#brand_logo img {
+  height: 100%;
+  display: block;
+}
+
+/* Evita que el contenido quede oculto por el logo absoluto */
+#main {
+  margin-top: 37px; /* ajusta si cambias height */
+}
+
+#beta {
+    position: absolute;
+    right: -31px; /* Ajusta la posici�n horizontal */
+    top: -10px; /* Ajusta la posici�n vertical */
+    color: white;
+    font-size: 110%; /* Reduce el tama�o del texto */
+    font-weight: bold;
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+    background: red;
+    padding: 25px 25px 5px 25px; /* Reduce el tama�o general del cuadro */
+    z-index: 9999; /* Asegura que siempre est� por encima de otros elementos */
+    pointer-events: none; /* Evita interferencias con la interacci�n del usuario */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.5); /* Opcional: Agrega un efecto de sombra para mejorar la visibilidad */
+}

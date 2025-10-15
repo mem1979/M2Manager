@@ -1,0 +1,451 @@
+<?xml version = "1.0" encoding = "ISO-8859-1"?>
+
+<!DOCTYPE controladores SYSTEM "dtds/controladores.dtd">
+
+<controladores>
+
+   <controlador nombre="TypicalNotResetOnSaveNoNavegacion"> 
+    <hereda-de controlador="CRUD" />
+	<hereda-de controlador="Print"/>
+	
+		<accion nombre="save" 
+            modo="detail" confirmar="true" 
+            clase="org.openxava.actions.SaveAction"
+            icono="content-save"
+            disponible-en-nuevo="true"
+            por-defecto="si-posible"
+            atajo-de-teclado="Control S">
+         <poner propiedad="resetAfter" valor="false" />
+        </accion>
+        
+        <accion nombre="new"
+   		    modo="list" confirmar="false"
+            clase="org.openxava.actions.NewAction"
+            icono="plus-box-multiple"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="F2">
+        </accion> 
+        
+        <accion nombre="refresh"  modo="detail"			
+			clase="org.openxava.actions.SearchAction"
+			icono="refresh"
+			disponible-en-nuevo="false"
+            por-defecto="nunca"/>
+        
+  </controlador>
+    
+ <!-- ///////Controladores Acciones para  VENTAS/////////////////////////////////////////////////////////////////////////////// -->
+     <controlador nombre="Ventas"> 
+     <hereda-de controlador="TypicalNotResetOnSaveNoNavegacion"/>
+	
+    	<accion nombre="save" 
+            modo="detail" confirmar="true" 
+            clase="sta.gestion.neucentral.acciones.AccionVentasComprasGuardar"
+            icono="content-save"
+            disponible-en-nuevo="true"
+            por-defecto="nunca"
+            atajo-de-teclado="Control S">
+            <poner propiedad="resetAfter" valor="false" />
+            </accion>
+            
+             <accion nombre="delete"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasBorrarPresupuesto"
+            icono="delete"
+            por-defecto="nunca"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="Control D"/>
+            
+      <accion nombre="new"
+   		    modo="list" confirmar="false"
+            clase="sta.gestion.neucentral.acciones.AccionVentasComprasNuevo"
+            icono="plus-box-multiple"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="F2">
+      </accion>  
+          		 
+   	  <accion nombre="search"
+    	   oculta="true"
+           clase="sta.gestion.neucentral.acciones.AccionVentasBuscar"
+           disponible-en-nuevo="false"/>
+         
+            
+<!-- Boton Imprimir Presupuesto" -->	 
+        <accion nombre="ImprimirPresupuesto"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirPresupuesto"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+<!-- Boton Imprimir Recibo" -->	            
+        <accion nombre="ImprimirComprobante"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirRecibo"
+            por-defecto="nunca"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+ <!-- Boton Registro de Cobros" -->           
+        <accion nombre="Registro_de_Cobros"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasRegistrarCobro"
+            por-defecto="si-posible"
+            icono="account-cash"
+         	disponible-en-nuevo="false"/>
+            
+            
+ <!-- no eliminar registros en lista" -->
+       <accion nombre="deleteSelected"
+               modo="list" confirmar="true"
+               al-iniciar="false"
+       	 	   oculta="true"/>	
+ 	   
+       <accion nombre="deleteRow" modo="NONE" confirmar="true"
+        	al-iniciar="false"
+       	 	oculta="true"
+        	en-cada-fila="false"/>    
+ 
+    </controlador>
+    
+ <!-- Controladores Acciones para Editar Ventas Clientes Cobros -->
+      <controlador nombre="VentasCobrosCliente"> 
+          	            
+        <accion nombre="ImprimirComprobante"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirRecibo"
+            por-defecto="nunca"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+       <accion nombre="Registro_de_Cobros"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasRegistrarCobro"
+            por-defecto="si-posible"
+            icono="account-cash"
+            disponible-en-nuevo="false"/>
+            
+       <accion nombre="return" 
+			clase="sta.gestion.neucentral.acciones.AccionClientesRegresar"/>
+			
+     </controlador>
+     
+   <!-- Controladores Acciones para  Editar Clientes presupuestos -->
+      <controlador nombre="editarPresupuestoCliente"> 
+        	 
+        <accion nombre="ImprimirPresupuesto"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirPresupuesto"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+        <accion nombre="Registro_de_Cobros"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasRegistrarCobro"
+            por-defecto="si-posible"
+            icono="account-cash"
+            disponible-en-nuevo="false"/>
+            
+        <accion nombre="save" 
+            modo="detail" confirmar="true" 
+            clase="sta.gestion.neucentral.acciones.AccionVentasComprasGuardar"
+            icono="content-save"
+            disponible-en-nuevo="true"
+            por-defecto="nunca"
+            atajo-de-teclado="Control S">
+            <poner propiedad="resetAfter" valor="false" />
+       </accion>
+            
+       <accion nombre="return" 
+			clase="sta.gestion.neucentral.acciones.AccionClientesRegresar"/>	
+				
+		</controlador>
+		
+		
+ <!-- ///////Controladores Acciones para COMRAS/////////////////////////////////////////////////////////////////////////////// -->
+
+	<controlador nombre="Compras">
+	<hereda-de controlador="TypicalNotResetOnSaveNoNavegacion"/>
+	
+		<accion nombre="save" 
+            modo="detail" confirmar="true" 
+            clase="sta.gestion.neucentral.acciones.AccionVentasComprasGuardar"
+            icono="content-save"
+            disponible-en-nuevo="true"
+            por-defecto="nunca"
+            atajo-de-teclado="Control S">
+            <poner propiedad="resetAfter" valor="false" />
+            </accion>
+
+           
+      <accion nombre="delete"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionComprasBorrarOdc"
+            icono="delete"
+            por-defecto="nunca"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="Control D"/>
+           
+      <accion nombre="new"
+   		    modo="list" confirmar="false"
+            clase="sta.gestion.neucentral.acciones.AccionVentasComprasNuevo"
+            icono="plus-box-multiple"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="F2">
+        </accion>  
+       		 
+   	   <accion nombre="search"
+    	   oculta="true"
+           clase="sta.gestion.neucentral.acciones.AccionComprasBuscar"
+           disponible-en-nuevo="false"/>
+  
+  <!-- Boton Imprimir Recibo" -->	            
+        <accion nombre="ImprimirComprobante"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirRecibo"
+            por-defecto="nunca"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+ <!-- Boton Registro de Pagos" -->           
+        <accion nombre="Registro_de_Pagos"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionComprasRegistrarPagos"
+            por-defecto="si-posible"
+            icono="account-cash"
+            disponible-en-nuevo="false"/>
+            
+            <!-- Boton Ingreso de Stock" -->           
+        <accion nombre="INGRESAR STOCK"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionComprasIngresaStock"
+            por-defecto="si-posible"
+            icono="playlist-check"
+            disponible-en-nuevo="false"/>
+             
+ <!-- no eliminar registros en lista" -->
+       <accion nombre="deleteSelected"
+               modo="list" confirmar="true"
+               al-iniciar="false"
+       	 	   oculta="true"/>	
+ 	   
+       <accion nombre="deleteRow" modo="NONE" confirmar="true"
+        	al-iniciar="false"
+       	 	oculta="true"
+        	en-cada-fila="false"/>    
+ 
+   	<!--Filtro de Proveedores al Buscar Articulos en Compras" -->
+	<accion nombre="BuscarArticuloFiltroProveedor" 
+	 	clase="sta.gestion.neucentral.acciones.AccionComprasFiltrarArticulosDeProveedor"
+	 	oculta="true" icono="magnify"/>
+    
+</controlador>
+
+        
+        <!-- Controladores Acciones para  Editar Proveedor ODC -->
+    
+     <controlador nombre="editarOdcProveedor"> 
+     
+   <!-- Boton Imprimir Recibo" -->	            
+        <accion nombre="ImprimirComprobante"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionVentasImprimirRecibo"
+            por-defecto="nunca"
+            icono="printer"
+            disponible-en-nuevo="false"/>
+            
+ <!-- Boton Registro de Pagos" -->           
+        <accion nombre="Registro_de_Pagos"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionComprasRegistrarPagos"
+            por-defecto="si-posible"
+            icono="account-cash"
+            disponible-en-nuevo="false"/>
+            
+             <accion nombre="return" 
+			clase="org.openxava.actions.ReturnAction"/>	
+		</controlador>
+		
+ <!-- ////////Controlador CLIENTES////////////////////////////////////////////////////////////////////////////// -->  
+ <!-- Accion Activa y desectiva Cta Cte al buscar Cliente -->  
+    <controlador nombre="Clientes">
+    <hereda-de controlador="TypicalNotResetOnSaveNoNavegacion"/>
+       
+        <accion nombre="search"
+	    	oculta="true"
+	        clase="sta.gestion.neucentral.acciones.AccionCondicionTipoCobroBuscar">
+        </accion>
+        
+        <accion nombre="new"
+   		    modo="list" confirmar="false"
+            clase="sta.gestion.neucentral.acciones.AccionClientesNuevo"
+            icono="plus-box-multiple"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="F2">
+      	</accion>   
+        
+        <accion nombre="CobraSaldo"
+	    	oculta="true" icono="cash-refund"
+	        clase="sta.gestion.neucentral.acciones.AccionClientesCobraSaldo">
+	    </accion>   
+         
+        <accion nombre="EditarPresupuesto"
+	    	oculta="true" 
+	        clase="sta.gestion.neucentral.acciones.AccionClientesEditarPresupuesto">
+	    </accion>   
+     </controlador>
+     
+ <!-- ////////Controlador PROVEEDORES////////////////////////////////////////////////////////////////////////////// -->  
+ <!-- Accion Activa y desectiva Cta Cte al buscar Proveedor -->    
+	<controlador nombre="Proveedores">
+    <hereda-de controlador="TypicalNotResetOnSaveNoNavegacion"/>
+        
+        <accion nombre="search"
+    	   oculta="true" 
+           clase="sta.gestion.neucentral.acciones.AccionCondicionTipoCobroBuscar">
+        </accion> 
+        
+       <accion nombre="new"
+   		    modo="list" confirmar="false"
+            clase="sta.gestion.neucentral.acciones.AccionProveedoresNuevo"
+            icono="plus-box-multiple"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="F2">
+      	</accion>  
+        
+        <accion nombre="PagoSaldo"
+	    	oculta="true" icono="cash-refund"
+	        clase="sta.gestion.neucentral.acciones.AccionProveedoresPagoSaldo">
+	    </accion>   
+         
+        <accion nombre="EditarODC"
+	    	oculta="true" 
+	        clase="sta.gestion.neucentral.acciones.AccionProveedoresEditaOdc">
+	    </accion>   
+       
+    </controlador>
+		
+ <!-- ///////// Acciones Dialog MOVIMIENTO DE CAJA //////////////////////////////////////////////////////////// --> 
+ <!--Accion Actulizar caja --> 
+     <controlador nombre="ActualizarCaja">
+     
+	    <accion nombre="REGISTRAR_MOVIMIENTO_DE_CAJA"
+        clase="sta.gestion.neucentral.acciones.AccionMovimientoCajaActulizar"
+        atajo-de-teclado="Control S"/>
+     </controlador>
+ 
+<!--Accion redondeo de caja -->
+	<controlador nombre="MovimientoCaja">
+	
+		 <accion nombre="Ajuste/Redondeo de CAJA" 
+		 	 oculta="false"
+		 	 confirmar="true"
+		 	 icono="transfer" 
+			 clase="sta.gestion.neucentral.acciones.AccionMovimientoCajaRedondeo">
+		 </accion>
+			 
+		 <accion nombre="AsignarCtaCte" 
+		 	 oculta="false"
+		 	 confirmar="true"
+		 	 clase="sta.gestion.neucentral.acciones.AccionMovimientoCajaPagoCtaCte">
+		 </accion>
+	
+</controlador> 
+	
+ <!-- /////// Acciones Modulo CHEQUES ///////////////////////////////////////////////////////////////////// --> 
+   
+  <controlador nombre="McajaCheques"> 
+  <hereda-de controlador="Print"/> 
+  
+  <accion nombre="delete"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionChequesBorrar"
+            icono="delete"
+            oculta="true"
+            disponible-en-nuevo="false"
+            atajo-de-teclado="Control D"/>
+	    
+         <accion nombre="search"
+    	   oculta="true"
+           clase="sta.gestion.neucentral.acciones.AccionChequesBuscar">
+        </accion> 
+        
+        <accion nombre="AnularCheque"
+           modo="detail" confirmar="true"
+    	   oculta="true"
+    	   icono="card-bulleted-off"
+           clase="sta.gestion.neucentral.acciones.AccionChequesAnular">
+        </accion>  
+  
+         <accion nombre="DepositarCheque"
+    	   modo="detail" confirmar="true"
+    	   oculta="true"
+    	   icono="bank-plus"
+           clase="sta.gestion.neucentral.acciones.AccionChequesDepositar">
+        </accion>
+          
+    <!--Accion Crear Cheque Propio --> 
+        <accion nombre="ChequePropio"
+    	   oculta="true"
+    	   icono="checkbook"
+           clase="sta.gestion.neucentral.acciones.AccionChequesPropioCrear">
+        </accion>   
+               
+    <!--Accion Seleccionar Cheque en Cartera  -->                                        
+         <accion nombre="SeleccionarChequesEnCartera"
+    	   oculta="true"
+    	   icono="card-bulleted"
+           clase="sta.gestion.neucentral.acciones.AccionChequesAgregarReferenciasPago">
+        </accion>
+    
+    <!--Accion Quitar Cheques Seleccionados Pagos Compras  --> 
+           <accion nombre="QuitarChequePago"
+    	   oculta="true"
+    	   icono="card-bulleted-off"
+           clase="sta.gestion.neucentral.acciones.AccionChequesQuitarReferenciasPago">
+        </accion>
+                  
+    </controlador>
+    
+    <controlador nombre="AccionChequesAgregar">
+    <hereda-de controlador="AddToCollection" /> <!-- Extiende del controlador estándar -->
+     <accion nombre="add" 
+        clase="sta.gestion.neucentral.acciones.AccionChequesAgregar">
+	 </accion>	
+</controlador> 
+
+  <!--/////// Acciones Modulo DOLAR //////////////////////////////////////////////////////////////////////-->   
+        <controlador nombre="DolarCotizacion"> 
+        
+    	<accion nombre="Actualizar Cotización u$s"
+            modo="detail" confirmar="true"
+            clase="sta.gestion.neucentral.acciones.AccionDolarActualizarValor"
+            icono="refresh"
+            disponible-en-nuevo="true"
+            atajo-de-teclado="Control D"/>
+   
+   		<accion nombre="iniciar"
+    		al-iniciar="true" 
+     		oculta="true"
+     		clase="sta.gestion.neucentral.acciones.AccionDolarAlAbrir">
+        </accion>
+    </controlador>
+    
+ <!--/////// Acciones Modulo CAJA DIARIA /////////////////////////////////////////////////////////////////--> 
+    <controlador nombre="CajaDiaria">
+    <hereda-de controlador="Print"/>
+          
+	    <accion nombre="Ver Estado de Caja Actual"
+	    		modo="list" 
+	    		al-iniciar="true"       
+	   		    clase="org.openxava.actions.NewAction">
+	    </accion>
+    </controlador>
+   
+
+   
+   <!--/////// Aciones por Defecto en Collecciones ////////// --> 
+    <controlador nombre="DefaultListActionsForCollections">
+    <hereda-de controlador="Print"/> 
+    </controlador>
+    
+</controladores>

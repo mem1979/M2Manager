@@ -1,0 +1,29 @@
+<?xml version = "1.0" encoding = "ISO-8859-1"?>
+ 
+<!DOCTYPE editores SYSTEM "dtds/editores.dtd">
+
+<!-- 
+Aprende a definir tus propios editores en: 
+https://www.openxava.org/OpenXavaDoc/docs/customizing_en.html 
+-->
+ 
+<editores>
+
+	<!--  
+	Para probar TuEditor descomenta el siguiente código 
+	y anota tu propiedad con @Editor("TuEditor")
+	
+ 	<editor nombre="TuEditor" url="tuEditor.jsp"/>
+ 	-->
+ 	
+ 	<editor nombre="UpperCaseFormatter" url="textEditor.jsp">
+ 			<formateador clase="org.openxava.formatters.UpperCaseFormatter"/>
+	        <para-anotacion anotacion="sta.gestion.neucentral.anotaciones.Mayuscula"/>
+	</editor>
+ 	
+ 	<editor nombre="Capitalizar" url="textEditor.jsp">
+	        <formateador clase="sta.gestion.neucentral.formateadores.Capitalizar"/>
+	        <para-anotacion anotacion="sta.gestion.neucentral.anotaciones.Capitalizar"/>
+	</editor>
+ 	
+</editores>
