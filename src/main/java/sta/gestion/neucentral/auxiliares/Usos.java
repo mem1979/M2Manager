@@ -12,7 +12,7 @@ import sta.gestion.neucentral.anotaciones.*;
 @Getter @Setter
 public class Usos extends Identifiable {
 
-	 @Mayuscula
+	  @Mayuscula
 	  @Required
 	  @Column(length=60, nullable=false)
 	  private String nombre;

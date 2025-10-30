@@ -11,6 +11,7 @@ import javax.validation.constraints.*;
 import org.openxava.annotations.*;
 import org.openxava.annotations.File;
 import org.openxava.calculators.*;
+import org.openxava.jpa.*;
 
 import lombok.*;
 import sta.gestion.neucentral.acciones.*;
@@ -41,7 +42,7 @@ import sta.gestion.neucentral.auxiliares.*;
                
 
 @Tab ( editors ="List",
-properties="foto, numero, descripcion, categoria, rubro, costo, lista1, lista2, dolar, stk, proveedores.descripcion"
+properties="foto, numero, descripcion, categoria.nombre, rubro.nombre, costo, lista1, lista2, dolar, stk, proveedores.descripcion"
 )
 
 
@@ -152,7 +153,7 @@ public class Articulos {
 	    condition = "${enGastos} = false and ${rubro.id} = ?" // Categorías C del rubro seleccionado
 	    // alternativa por prefijo: "... and ${codigo} like 'C__'"
 	  )
-	  private Categorias categoria;
+	 private Categorias categoria;
 		
 	public enum Unidades { M2, ML, UND, Horas };
 	@Column(length=5)
@@ -165,7 +166,7 @@ public class Articulos {
 	@Required
 	Proveedores proveedores;
 
-	/* @EditOnly
+  @EditOnly
 	@Transient 
 	@EditAction("Proveedores.EditarODC") //
 	@OneToMany(mappedBy="articulos")
@@ -188,6 +189,6 @@ public class Articulos {
 		 BigDecimal total = (BigDecimal) query.getSingleResult();
 		 return total == null ? BigDecimal.ZERO : total;
 	    	} 	 
-	*/
+	
 	
 }	

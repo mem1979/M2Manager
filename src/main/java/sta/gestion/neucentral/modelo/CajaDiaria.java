@@ -88,7 +88,7 @@ public class CajaDiaria extends Identifiable implements Job {
 	@Transient
 	@Money 
 	@DefaultValueCalculator(CalculadorTotalIngresoEfectivoHoy.class)
-	
+	@LabelFormat(LabelFormatType.SMALL)
 	public BigDecimal getCalculaTotalIngresoEfectivoCaja() throws FileNotFoundException, IOException {
 		Properties properties= new Properties();
 	      properties.load(this.getClass().getResourceAsStream("/neucentral.properties"));
